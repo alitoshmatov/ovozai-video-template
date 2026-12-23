@@ -1,0 +1,27 @@
+{
+  "voice": {
+    "file": "voice.mp3",
+    "seconds": 32.352
+  },
+  "sky": {
+    "file": "sky.jpg",
+    "width": 756,
+    "height": 1344
+  },
+  "sun": {
+    "file": "sun.png",
+    "width": 820,
+    "height": 824
+  },
+  "sunset": {
+    "file": "sunset.jpg",
+    "width": 756,
+    "height": 1344
+  },
+  "evening": {
+    "file": "evening.mp4",
+    "seconds": 5.034667,
+    "width": 720,
+    "height": 1280
+  }
+}

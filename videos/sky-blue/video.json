@@ -1,0 +1,70 @@
+{
+  "title": "Osmon nega ko'k?",
+  "lang": "uz",
+  "format": "vertical",
+  "look": "night",
+  "voice": { "name": "Charon", "style": "a friendly young teacher sharing a small secret, warm and curious, unhurried" },
+  "ambience": "wind",
+  "assets": {
+    "sky": {
+      "make": "image",
+      "aspect": "9:16",
+      "prompt": "Layered cut-paper illustration of a clear deep blue sky over the snowy Tian Shan mountains and a green valley with poplar trees. The sky fills the upper two thirds, with one small white paper cloud. Soft shadows between the paper layers, warm daylight, no text."
+    },
+    "sun": {
+      "make": "image",
+      "aspect": "1:1",
+      "cutout": true,
+      "prompt": "A round golden sun with short triangular rays, layered cut-paper illustration, seen straight from the front, centred, the whole sun in view, on a plain pure white background, no shadow, nothing else."
+    },
+    "sunset": {
+      "make": "image",
+      "aspect": "9:16",
+      "like": ["sky"],
+      "prompt": "The same valley, mountains and poplar trees in the same cut-paper style, now at sunset: the low sun touches the mountains, the sky goes from deep red at the horizon through orange to dusky violet at the top, the valley is in shadow. No text."
+    },
+    "evening": {
+      "make": "clip",
+      "seconds": 5,
+      "from": "sunset",
+      "prompt": "The paper sun slowly sinks behind the mountains and the red light deepens. The poplar trees sway a little. The camera stays still. Quiet evening wind, no music, no voices."
+    }
+  },
+  "scenes": [
+    {
+      "scene": "Picture",
+      "say": ["Osmon ko'k. Lekin havoning o'zida rang yo'q."],
+      "sounds": [{ "name": "pop", "at": "@rang" }],
+      "props": { "image": "sky", "from": { "y": 0.25, "zoom": 1.15 }, "to": { "y": 0.3, "zoom": 1 }, "headline": "Osmon nega ko'k?" }
+    },
+    {
+      "scene": "custom:Colours",
+      "say": ["Quyosh nuri oq ko'rinadi, aslida uning ichida hamma ranglar bor."],
+      "enter": "rise",
+      "sounds": [{ "name": "swish", "at": 0 }, { "name": "ding", "at": "@hamma", "volume": 0.25 }]
+    },
+    {
+      "scene": "custom:Scatter",
+      "say": ["Nur havoga kirganda uning mayda zarralariga uriladi.", "Qizil nur deyarli to'g'ri o'tib ketadi, ko'k nur esa har tomonga sochiladi."],
+      "sounds": [{ "name": "whoosh", "at": "@qizil", "volume": 0.3 }, { "name": "bubble", "at": "@sochiladi", "volume": 0.3 }]
+    },
+    {
+      "scene": "Picture",
+      "say": ["Shuning uchun qayoqqa qaramang, ko'zingizga ko'k nur keladi."],
+      "enter": "fade",
+      "props": { "image": "sky", "from": { "x": 0.2, "y": 0.1, "zoom": 1.5 }, "to": { "x": 0.8, "y": 0.1, "zoom": 1.5 } }
+    },
+    {
+      "scene": "custom:LongWay",
+      "say": ["Quyosh botayotganda nur havodan ancha uzoq yo'l bosadi."],
+      "enter": "rise",
+      "sounds": [{ "name": "swish", "at": 0 }]
+    },
+    {
+      "scene": "Clip",
+      "say": ["Ko'k rang yo'lda sochilib ketadi, bizga qizili yetib keladi."],
+      "enter": "fade",
+      "props": { "clip": "evening" }
+    }
+  ]
+}
