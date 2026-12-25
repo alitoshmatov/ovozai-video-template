@@ -1,6 +1,6 @@
 {
   "name": "ovozai-video-template",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,28 +8,36 @@
   },
   "description": "Make narrated short videos by talking to Claude, with OvozAI's voices, images and clips",
   "scripts": {
-    "studio": "remotion studio src/index.ts",
+    "postinstall": "node tools/browser.mjs",
+    "connect": "node tools/connect.mjs",
     "new": "node tools/new.mjs",
     "plan": "node tools/plan.mjs",
+    "make": "node tools/make.mjs",
     "add": "node tools/add.mjs",
     "sheet": "node tools/render.mjs sheet",
     "cover": "node tools/render.mjs cover",
     "render": "node tools/render.mjs video",
-    "looks": "node tools/render.mjs looks",
+    "voices": "node tools/voices.mjs",
     "sounds": "node tools/sounds.mjs",
-    "types": "tsc --noEmit"
+    "gallery": "node tools/gallery.mjs",
+    "types": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts"
   },
   "dependencies": {
+    "@react-three/fiber": "8.18.0",
     "@remotion/bundler": "4.0.530",
     "@remotion/cli": "4.0.530",
     "@remotion/google-fonts": "4.0.530",
     "@remotion/renderer": "4.0.530",
+    "@remotion/three": "4.0.530",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "remotion": "4.0.530"
+    "remotion": "4.0.530",
+    "three": "0.180.0"
   },
   "devDependencies": {
     "@types/react": "18.3.31",
+    "@types/three": "0.180.0",
     "typescript": "5.9.3"
   },
   "overrides": {

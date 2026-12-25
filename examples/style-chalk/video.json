@@ -1,0 +1,11 @@
+{
+  "title": "Qaysi birida pitsa ko'p?",
+  "lang": "uz",
+  "style": "chalk",
+  "cover": 4.8,
+  "captions": { "replace": { "yigirma besh santimetrlik": "25 sm lik", "qirq santimetrlik": "40 sm lik", "yigirma sakkiz foiz": "28 %" } },
+  "scenes": [
+    { "scene": "custom:Pizzas", "say": ["Ikkita yigirma besh santimetrlik pitsa olasizmi, yoki bitta qirq santimetrlik?"], "sounds": [{ "name": "write", "at": 0.1 }] },
+    { "scene": "custom:Sums", "say": ["Yuzani hisoblaymiz: radius kvadrati ko'paytirilgan pi.", "Bitta katta pitsa yigirma sakkiz foiz ko'p chiqadi."], "hold": 0.6, "sounds": [{ "name": "write", "at": 0.2 }, { "name": "ding", "at": "@katta" }] }
+  ]
+}

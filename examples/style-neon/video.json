@@ -1,0 +1,10 @@
+{
+  "title": "Kofe uyqungizni o'g'irlaydi",
+  "lang": "uz",
+  "style": "neon",
+  "cover": 3.6,
+  "scenes": [
+    { "scene": "custom:Five", "say": ["Kechki soat beshdagi kofe uyqungizni o'g'irlaydi."], "hold": 0.4, "sounds": [{ "name": "click", "at": 0.1 }] },
+    { "scene": "custom:Ten", "say": ["Kofeinning yarmi besh soatdan keyin ham tanangizda yuradi.", "Shuning uchun oxirgi piyolani tushgacha iching."], "enter": "cut", "hold": 0.7, "sounds": [{ "name": "click", "at": "@besh" }, { "name": "ding", "at": "@tushgacha" }] }
+  ]
+}

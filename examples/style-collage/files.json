@@ -1,0 +1,17 @@
+{
+  "tulip": {
+    "file": "tulip.webp",
+    "width": 363,
+    "height": 1000
+  },
+  "house": {
+    "file": "house.webp",
+    "width": 532,
+    "height": 1000
+  },
+  "scale": {
+    "file": "scale.webp",
+    "width": 913,
+    "height": 900
+  }
+}

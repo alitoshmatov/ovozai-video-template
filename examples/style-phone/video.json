@@ -1,0 +1,10 @@
+{
+  "title": "Bu xabarga javob yozmang",
+  "lang": "uz",
+  "style": "phone",
+  "cover": 6.6,
+  "scenes": [
+    { "scene": "custom:Scam", "say": ["Bank xodimi bunday yozmaydi.", "Kartangizdan pul ketyapti deydi, keyin kodni so'raydi."], "hold": 0.4, "sounds": [{ "name": "pop", "at": "@Kartangizdan" }, { "name": "pop", "at": "@kodni" }, { "name": "stamp", "at": "@kodni+0.45" }] },
+    { "scene": "custom:Rule", "say": ["Kod kimda bo'lsa, pul o'shaniki.", "Uni hech kimga aytmang."], "hold": 0.6, "enter": "rise", "sounds": [{ "name": "whoosh", "at": 0 }, { "name": "ding", "at": "@hech" }] }
+  ]
+}

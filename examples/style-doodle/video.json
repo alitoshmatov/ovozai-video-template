@@ -1,0 +1,11 @@
+{
+  "title": "Paypoqning jufti qayerga ketadi?",
+  "lang": "uz",
+  "style": "doodle",
+  "cover": 5,
+  "captions": { "y": 0.86 },
+  "scenes": [
+    { "scene": "custom:Line", "say": ["Kir yuvdingiz, ildingiz, va yana bitta paypoq yo'q.", "Uni hech kim o'g'irlamagan."], "sounds": [{ "name": "wrong", "at": "@yo'q" }] },
+    { "scene": "custom:Drum", "say": ["U rezina bilan baraban orasidagi tirqishga kirib ketgan bo'lishi mumkin."], "hold": 0.6, "sounds": [{ "name": "pop", "at": "@tirqishga" }] }
+  ]
+}

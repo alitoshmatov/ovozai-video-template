@@ -1,17 +1,20 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { lookNamed, type Look } from './looks';
+import { styleNamed } from '../styles';
+import type { Colors, Style } from './style';
 import { shown, wordKey } from './text';
 import type { Cue, FileInfo, Files, Line, Timeline, VideoSpec } from './types';
 
-/* What a scene can ask for: the video's look and files, and when its own words are said. */
+/* What a scene can ask for: the video's style and files, and when its own words are said. */
 
-type VideoValue = { slug: string; spec: VideoSpec; files: Files; timeline: Timeline; look: Look };
+type VideoValue = { slug: string; spec: VideoSpec; files: Files; timeline: Timeline; style: Style };
 const VideoContext = createContext<VideoValue | null>(null);
 
-export const VideoProvider = ({ children, ...value }: Omit<VideoValue, 'look'> & { children: ReactNode }) => (
-  <VideoContext.Provider value={{ ...value, look: lookNamed(value.spec.look) }}>{children}</VideoContext.Provider>
-);
+export const VideoProvider = ({ children, ...value }: Omit<VideoValue, 'style'> & { children: ReactNode }) => {
+  const named = styleNamed(value.spec.style);
+  const style = { ...named, colors: { ...named.colors, ...value.spec.colors } };
+  return <VideoContext.Provider value={{ ...value, style }}>{children}</VideoContext.Provider>;
+};
 
 export function useVideo() {
   const value = useContext(VideoContext);
@@ -19,7 +22,9 @@ export function useVideo() {
   return value;
 }
 
-export const useLook = () => useVideo().look;
+/** The style's fonts and settings, and its colours. */
+export const useStyle = () => useVideo().style;
+export const useColors = (): Colors => useVideo().style.colors;
 
 /** Text as this video's language writes it. */
 export function useShown() {

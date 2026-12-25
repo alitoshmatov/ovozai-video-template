@@ -1,0 +1,11 @@
+{
+  "title": "Kapot ostida soniyasiga 100 olov",
+  "lang": "uz",
+  "style": "3d",
+  "cover": 2.17,
+  "captions": { "replace": { "yuz": "100" } },
+  "scenes": [
+    { "scene": "custom:Whole", "say": ["Mashinangiz kapoti ostida har soniyada yuz marta olov chaqnaydi."], "hold": 0.4, "sounds": [{ "name": "whoosh", "at": 0 }] },
+    { "scene": "custom:Close", "say": ["Svecha uchqun beradi, olov porshenni pastga uradi.", "Porshen esa valni aylantiradi, g'ildiraklar shundan yuradi."], "enter": "cut", "hold": 0.8, "sounds": [{ "name": "click", "at": "@Svecha" }, { "name": "thud", "at": "@porshenni" }] }
+  ]
+}

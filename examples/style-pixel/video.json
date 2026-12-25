@@ -1,0 +1,11 @@
+{
+  "title": "Aysberggacha 37 soniya",
+  "lang": "uz",
+  "style": "pixel",
+  "cover": 2.4,
+  "captions": { "replace": { "o'ttiz yetti": "37" } },
+  "scenes": [
+    { "scene": "custom:Night", "say": ["Titanik oldida aysberg! Burilishga atigi o'ttiz yetti soniya bor."], "hold": 0.3, "sounds": [{ "name": "beep", "at": 0.1 }, { "name": "beep", "at": "@Burilishga" }] },
+    { "scene": "custom:Turn", "say": ["Kema burildi, lekin kechikdi.", "Aysberg uning biqinini suv ostida yirtib o'tdi."], "enter": "cut", "hold": 0.7, "sounds": [{ "name": "thud", "at": "L2" }] }
+  ]
+}

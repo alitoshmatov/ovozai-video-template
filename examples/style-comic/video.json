@@ -1,0 +1,11 @@
+{
+  "title": "Yonayotgan yog'ga suv quymang",
+  "lang": "uz",
+  "style": "comic",
+  "cover": 2.6,
+  "captions": { "replace": { "ming yetti yuz": "1 700" } },
+  "scenes": [
+    { "scene": "custom:Boom", "say": ["Tovadagi yog' yonib ketsa, unga hech qachon suv quymang!"], "hold": 0.4, "sounds": [{ "name": "thud", "at": 1.7 }] },
+    { "scene": "custom:Why", "say": ["Suv bir zumda bug'ga aylanib, ming yetti yuz barobar kengayadi va olovni sochadi.", "Gazni o'chiring, ustiga qopqoq yoping."], "enter": "slide", "hold": 0.8, "sounds": [{ "name": "whoosh", "at": "@bug'ga" }, { "name": "thud", "at": "@qopqoq" }, { "name": "ding", "at": "@yoping" }] }
+  ]
+}

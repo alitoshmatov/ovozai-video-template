@@ -1,20 +1,21 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { AbsoluteFill, Img, OffthreadVideo, Sequence, useVideoConfig, Freeze } from 'remotion';
-import { useAsset, useLook, useScene, useShown, useVideo } from '../engine/context';
+import { useAsset, useColors, useStyle, useScene, useShown, useVideo } from '../engine/context';
 import { arrive, mix, travel } from '../engine/motion';
 
 /* Pieces the scenes are built from. Use them in your own scenes.tsx too. */
 
 /** Stands in for a picture that isn't made yet. The person sees it too, so it says so in words. */
 export const Missing = ({ id, small = false }: { id: string; small?: boolean }) => {
-  const look = useLook();
+  const style = useStyle();
+  const colors = useColors();
   const { spec } = useVideo();
   return (
     <AbsoluteFill
       style={{
-        background: `repeating-linear-gradient(135deg, ${look.accent}22 0 24px, transparent 24px 48px), ${look.paper}`,
-        color: look.ink,
-        fontFamily: look.text,
+        background: `repeating-linear-gradient(135deg, ${colors.accent}22 0 24px, transparent 24px 48px), ${colors.paper}`,
+        color: colors.ink,
+        fontFamily: style.text,
         padding: '8%',
         justifyContent: 'center',
         fontSize: 34,
@@ -60,19 +61,20 @@ export const Shot = ({ id, from, to, start = 0, end, volume = 0 }: { id: string;
 };
 
 /** Words that must be read on any picture: a soft shadow behind them, and lines that break evenly. */
-export const Words = ({ children, size, color, title = true, style }: { children: ReactNode; size: number; color?: string; title?: boolean; style?: CSSProperties }) => {
-  const look = useLook();
+export const Words = ({ children, size, color, title = true, style: more }: { children: ReactNode; size: number; color?: string; title?: boolean; style?: CSSProperties }) => {
+  const style = useStyle();
+  const colors = useColors();
   return (
     <div
       style={{
-        fontFamily: title ? look.title : look.text,
-        fontWeight: title ? look.titleWeight : 500,
+        fontFamily: title ? style.title : style.text,
+        fontWeight: title ? style.titleWeight : 500,
         fontSize: size,
         lineHeight: title ? 1.08 : 1.3,
         letterSpacing: title ? '-0.015em' : 0,
-        color: color ?? look.ink,
+        color: color ?? colors.ink,
         textWrap: 'balance',
-        ...style,
+        ...more,
       }}
     >
       {children}
@@ -80,9 +82,10 @@ export const Words = ({ children, size, color, title = true, style }: { children
   );
 };
 
-/** A headline over a picture, on a plate of the look's paper so it reads on anything. */
+/** A headline over a picture, on a plate of the style's paper so it reads on anything. */
 export const Headline = ({ text, at = 0, y = 0.13, size }: { text: string; at?: number; y?: number; size?: number }) => {
-  const look = useLook();
+  const style = useStyle();
+  const colors = useColors();
   const show = useShown();
   const { now } = useScene();
   const { width, height } = useVideoConfig();
@@ -93,7 +96,7 @@ export const Headline = ({ text, at = 0, y = 0.13, size }: { text: string; at?: 
       <Words
         size={fit}
         style={{
-          background: look.paper,
+          background: colors.paper,
           padding: `${fit * 0.28}px ${fit * 0.42}px ${fit * 0.34}px`,
           borderRadius: fit * 0.12,
           textAlign: 'center',
@@ -107,8 +110,9 @@ export const Headline = ({ text, at = 0, y = 0.13, size }: { text: string; at?: 
   );
 };
 
-/** The look's paper, with its grain. */
+/** The style's plain background. */
 export const Paper = ({ color }: { color?: string }) => {
-  const look = useLook();
-  return <AbsoluteFill style={{ background: color ?? look.paper }} />;
+  const style = useStyle();
+  const colors = useColors();
+  return <AbsoluteFill style={{ background: color ?? colors.paper }} />;
 };

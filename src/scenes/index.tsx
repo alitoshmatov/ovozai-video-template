@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { AbsoluteFill, Img, useVideoConfig } from 'remotion';
-import { useAsset, useCue, useLook, useScene, useShown, useVideo } from '../engine/context';
+import { useAsset, useCue, useColors, useStyle, useScene, useShown, useVideo } from '../engine/context';
 import { arrive, mix, steady, travel } from '../engine/motion';
 import type { Cue } from '../engine/types';
 import { Headline, Missing, Paper, Shot, Words, type View } from './parts';
@@ -49,7 +49,8 @@ type Item = {
 
 /** Things laid on a background, each arriving on its word: cutouts, labels, headlines. */
 const Stage: FC<{ background?: string; items: Item[] }> = ({ background, items }) => {
-  const look = useLook();
+  const style = useStyle();
+  const colors = useColors();
   const show = useShown();
   const cue = useCue();
   const { now } = useScene();
@@ -89,7 +90,7 @@ const Stage: FC<{ background?: string; items: Item[] }> = ({ background, items }
             {item.image ? (
               <Cutout id={item.image} />
             ) : (
-              <Words size={(item.size ?? 0.09) * Math.min(width, height)} color={look[item.color ?? 'ink']}>
+              <Words size={(item.size ?? 0.09) * Math.min(width, height)} color={colors[item.color ?? 'ink']}>
                 {show(item.text ?? '')}
               </Words>
             )}
@@ -115,7 +116,8 @@ export const Cutout: FC<{ id: string }> = ({ id }) => {
 
 /** One number that counts up to its value as it's said. */
 const Number_: FC<{ value: number; from?: number; before?: string; after?: string; label?: string; at?: Cue; decimals?: number; image?: string }> = ({ value, from = 0, before = '', after = '', label, at, decimals = 0, image }) => {
-  const look = useLook();
+  const style = useStyle();
+  const colors = useColors();
   const show = useShown();
   const cue = useCue();
   const { now } = useScene();
@@ -130,8 +132,8 @@ const Number_: FC<{ value: number; from?: number; before?: string; after?: strin
     <AbsoluteFill>
       <Paper />
       {image && <Shot id={image} to={{ zoom: 1.06 }} />}
-      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '0 7% 12%', textAlign: 'center', background: image ? `${look.paper}cc` : undefined }}>
-        <Words size={size} color={look.accent} style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', opacity: now >= start ? 1 : 0.15 }}>
+      <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', padding: '0 7% 12%', textAlign: 'center', background: image ? `${colors.paper}cc` : undefined }}>
+        <Words size={size} color={colors.accent} style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', opacity: now >= start ? 1 : 0.15 }}>
           {show(before)}
           {written}
           {show(after)}
@@ -148,7 +150,8 @@ const Number_: FC<{ value: number; from?: number; before?: string; after?: strin
 
 /** Steps or facts in a list, each appearing on its own cue. */
 const Steps: FC<{ title?: string; items: { text: string; at?: Cue }[]; numbered?: boolean }> = ({ title, items, numbered = true }) => {
-  const look = useLook();
+  const style = useStyle();
+  const colors = useColors();
   const show = useShown();
   const cue = useCue();
   const { now, seconds } = useScene();
@@ -166,7 +169,7 @@ const Steps: FC<{ title?: string; items: { text: string; at?: Cue }[]; numbered?
           return (
             <div key={i} style={{ display: 'flex', gap: side * 0.035, alignItems: 'baseline', opacity: Math.min(1, amount * 2) * (starts[i] === starts[current] ? 1 : 0.55), transform: `translateX(${(1 - amount) * 70}px)` }}>
               {numbered && (
-                <Words size={side * 0.075} color={look.accent} style={{ minWidth: side * 0.07 }}>
+                <Words size={side * 0.075} color={colors.accent} style={{ minWidth: side * 0.07 }}>
                   {i + 1}
                 </Words>
               )}
@@ -183,9 +186,10 @@ const Steps: FC<{ title?: string; items: { text: string; at?: Cue }[]; numbered?
 
 /** A bar that fills over the scene, for your own scenes. */
 export const Progress: FC<{ from?: number; to?: number }> = ({ from = 0, to }) => {
-  const look = useLook();
+  const style = useStyle();
+  const colors = useColors();
   const { now, seconds } = useScene();
-  return <div style={{ height: 14, borderRadius: 7, background: look.accent, width: `${steady(now, from, to ?? seconds) * 100}%` }} />;
+  return <div style={{ height: 14, borderRadius: 7, background: colors.accent, width: `${steady(now, from, to ?? seconds) * 100}%` }} />;
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

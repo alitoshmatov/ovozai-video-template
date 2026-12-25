@@ -1,0 +1,16 @@
+{
+  "title": "Bitta lola — bitta uy",
+  "lang": "uz",
+  "style": "collage",
+  "cover": 6.9,
+  "captions": { "replace": { "ming olti yuz o'ttiz yettinchi yilda": "1637-yilda", "o'n ming": "10 000" } },
+  "assets": {
+    "tulip": { "make": "image", "aspect": "9:16", "cutout": true, "prompt": "A single tall tulip plant: one large open white flower with vivid crimson flames, two long blue-green leaves, straight stem, and at the bottom the brown papery bulb with fine roots. Coloured antique copperplate engraving, fine hatching, hand-tinted, strong colour, crisp dark outlines. The object alone, complete and uncropped, on a plain pure white background, no text." },
+    "house": { "make": "image", "aspect": "9:16", "cutout": true, "prompt": "A tall narrow 17th-century Amsterdam canal house seen straight from the front, red brick with white stone trim, a stepped gable, tall windows with green shutters, a dark green front door with stone steps. Coloured antique copperplate engraving, fine hatching, hand-tinted, crisp edges. The object alone, complete and uncropped, on a plain pure white background, no text." },
+    "scale": { "make": "image", "aspect": "1:1", "cutout": "holes", "prompt": "A large antique brass balance scale seen straight from the front, ornate central pillar on a round wooden base, a perfectly horizontal beam, two empty shallow brass pans hanging on three thin chains each, wide apart. Coloured antique copperplate engraving, fine hatching, warm gold tones, crisp edges. The object alone, complete and uncropped, on a plain pure white background, no text." }
+  },
+  "scenes": [
+    { "scene": "custom:Weigh", "say": ["Ming olti yuz o'ttiz yettinchi yilda Gollandiyada bitta lola piyozi bir uy narxida edi, deyishadi."], "hold": 0.4, "sounds": [{ "name": "thud", "at": 0.15 }, { "name": "thud", "at": "@uy" }] },
+    { "scene": "custom:Fall", "say": ["Keyin bir kuni xaridor kelmadi.", "Narx bir necha haftada qulab tushdi."], "enter": "slide", "hold": 0.6, "sounds": [{ "name": "stamp", "at": "@qulab" }] }
+  ]
+}

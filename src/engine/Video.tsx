@@ -2,7 +2,7 @@ import type { FC, ReactNode } from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { SCENES } from '../scenes';
 import { Captions } from './Captions';
-import { SceneProvider, VideoProvider, cueSeconds, useLook, useVideo } from './context';
+import { SceneProvider, VideoProvider, cueSeconds, useStyle, useVideo } from './context';
 import { loadVideo } from './load';
 import { arrive } from './motion';
 import type { SceneSpec, VideoProps } from './types';
@@ -29,19 +29,19 @@ const grain = `url("data:image/svg+xml,${encodeURIComponent(
 
 const Handle = () => {
   const { spec } = useVideo();
-  const look = useLook();
+  const style = useStyle();
   const { width, height } = useVideoConfig();
   if (!spec.handle) return null;
   // Under the apps' own buttons at the top, above the headlines.
   return (
-    <div style={{ position: 'absolute', right: '6%', top: height > width ? '8.2%' : '5%', fontFamily: look.text, fontWeight: 800, fontSize: Math.min(width, height) * 0.028, color: '#fff', opacity: 0.8, WebkitTextStroke: '5px rgba(12,12,16,0.55)', paintOrder: 'stroke fill' }}>
+    <div style={{ position: 'absolute', right: '6%', top: height > width ? '8.2%' : '5%', fontFamily: style.text, fontWeight: 800, fontSize: Math.min(width, height) * 0.028, color: '#fff', opacity: 0.8, WebkitTextStroke: '5px rgba(12,12,16,0.55)', paintOrder: 'stroke fill' }}>
       {spec.handle}
     </div>
   );
 };
 
-const Pictures = () => {
-  const { slug, spec, timeline, look } = { ...useVideo() };
+const Pictures: FC<{ cover?: boolean }> = ({ cover }) => {
+  const { slug, spec, timeline, style } = useVideo();
   const { fps } = useVideoConfig();
   const own = loadVideo(slug).scenes;
   return (
@@ -64,9 +64,9 @@ const Pictures = () => {
           </Sequence>
         );
       })}
-      {look.grain > 0 && <AbsoluteFill style={{ backgroundImage: grain, opacity: look.grain * 0.28, mixBlendMode: 'overlay' }} />}
+      {!!style.grain && <AbsoluteFill style={{ backgroundImage: grain, opacity: style.grain * 0.28, mixBlendMode: 'overlay' }} />}
       <Handle />
-      <Captions />
+      {!cover && <Captions />}
     </>
   );
 };
@@ -141,12 +141,12 @@ const Sounds = () => {
   );
 };
 
-export const Video: FC<VideoProps & { silent?: boolean }> = ({ slug, silent }) => {
+export const Video: FC<VideoProps & { silent?: boolean }> = ({ slug, silent, cover }) => {
   const { spec, files, timeline } = loadVideo(slug);
   return (
     <VideoProvider slug={slug} spec={spec} files={files} timeline={timeline}>
       <AbsoluteFill style={{ background: '#000' }}>
-        <Pictures />
+        <Pictures cover={cover} />
         {!silent && <Sounds />}
       </AbsoluteFill>
     </VideoProvider>

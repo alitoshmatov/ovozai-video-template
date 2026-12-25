@@ -1,0 +1,13 @@
+[
+  { "id": "3d", "name": { "uz": "3D", "en": "3D" }, "for": { "uz": "Biror narsa ichida nima bo'lishini ko'rsatadi: motor, qulf, uy, sayyora.", "en": "What happens inside a thing: an engine, a lock, a house, a planet." } },
+  { "id": "collage", "name": { "uz": "Kollaj", "en": "Collage" }, "for": { "uz": "Tarix, odamlar, pul haqidagi hikoyalar. Eski gravyura va yirtilgan qog'oz.", "en": "History, people, stories about money. Old engravings and torn paper." } },
+  { "id": "pixel", "name": { "uz": "Piksel", "en": "Pixel" }, "for": { "uz": "Poyga, omon qolish, sanoq. Eski o'yin kabi.", "en": "A race, a survival, a countdown. Like an old game." } },
+  { "id": "comic", "name": { "uz": "Komiks", "en": "Comic" }, "for": { "uz": "Xavf, ogohlantirish, kutilmagan voqea.", "en": "Danger, a warning, a sudden turn." } },
+  { "id": "neon", "name": { "uz": "Neon", "en": "Neon" }, "for": { "uz": "Tun, shahar, kofe, uyqu. Oz so'z, bitta yorqin belgi.", "en": "Night, the city, coffee. Few words, one sign." } },
+  { "id": "chalk", "name": { "uz": "Doska", "en": "Chalkboard" }, "for": { "uz": "Hisob, taqqoslash, dars. Bo'r bilan qadamma-qadam.", "en": "Sums, comparisons, a lesson. Step by step in chalk." } },
+  { "id": "blueprint", "name": { "uz": "Chizma", "en": "Blueprint" }, "for": { "uz": "Narsa qanday tuzilgani: qismlar, o'lchamlar, nomlar.", "en": "How a thing is built: parts, sizes, names." } },
+  { "id": "doodle", "name": { "uz": "Daftar", "en": "Doodle" }, "for": { "uz": "Kundalik, kulgili savollar. Marker bilan chizilgan.", "en": "Everyday, funny questions. Drawn with a marker." } },
+  { "id": "bold", "name": { "uz": "Katta harf", "en": "Bold type" }, "for": { "uz": "Bitta kuchli raqam yoki fikr. Eng tez tayyor bo'ladi.", "en": "One strong number or thought. The quickest to make." } },
+  { "id": "phone", "name": { "uz": "Telefon", "en": "Phone" }, "for": { "uz": "Firibgarlik, ilovalar, yozishma, xabarlar.", "en": "Scams, apps, chats, notifications." } },
+  { "id": "pictures", "name": { "uz": "Rasmlar", "en": "Pictures" }, "for": { "uz": "Tabiat, joylar, kayfiyat. Rasm va jonli kadrlarni OvozAI chizadi.", "en": "Nature, places, moods. OvozAI paints the pictures and clips." } }
+]

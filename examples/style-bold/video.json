@@ -1,0 +1,11 @@
+{
+  "title": "Kuniga 4 soat telefon",
+  "lang": "uz",
+  "style": "bold",
+  "cover": 4.6,
+  "captions": { "replace": { "to'rt": "4", "oltmish": "60", "ikki": "2", "o'ttiz": "30" } },
+  "scenes": [
+    { "scene": "custom:SixtyDays", "say": ["Kuniga to'rt soat telefon degani bir yilda oltmish kun degani.", "Tunu kun, uyqusiz."], "sounds": [{ "name": "thud", "at": "@oltmish" }] },
+    { "scene": "custom:Half", "say": ["Yarmini qisqartirsangiz, har yili o'ttiz kun sizniki."], "hold": 0.5, "sounds": [{ "name": "whoosh", "at": 0 }, { "name": "thud", "at": "@o'ttiz" }] }
+  ]
+}

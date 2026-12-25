@@ -6,7 +6,12 @@ import { fileURLToPath } from "node:url";
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const API = process.env.OVOZAI_URL ?? "https://api.ovozai.uz";
 
-export const inVideos = (slug, ...rest) => path.join(ROOT, "videos", slug, ...rest);
+/** A video's folder: in videos/, or in examples/ for the ones that came with the template. */
+export function inVideos(slug, ...rest) {
+  const own = path.join(ROOT, "videos", slug);
+  const example = path.join(ROOT, "examples", slug);
+  return path.join(!existsSync(own) && existsSync(example) ? example : own, ...rest);
+}
 export const inPublic = (slug, ...rest) => path.join(ROOT, "public", slug, ...rest);
 
 /** Ends with a message for the person, without a stack trace. */
@@ -17,7 +22,7 @@ export function stop(message) {
 
 export function slugFrom(argument) {
   if (!argument) stop("Which video? Give its folder's name in videos/.");
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(argument)) stop("A video's name is lower-case letters, numbers and dashes, like sky-blue.");
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(argument)) stop("A video's name is lower-case letters, numbers and dashes, like nega-osmon-kok.");
   return argument;
 }
 
@@ -35,11 +40,12 @@ export function specOf(slug) {
   return readJson(inVideos(slug, "video.json")) ?? stop(`There is no videos/${slug}/video.json. Start one with: npm run new ${slug}`);
 }
 
-const remotion = path.join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "remotion.cmd" : "remotion");
+const remotion = path.join(ROOT, "node_modules", "@remotion", "cli", "remotion-cli.js");
 
-/** Remotion brings its own ffmpeg and ffprobe, so nothing else needs installing. */
+/** Remotion brings its own ffmpeg and ffprobe, so nothing else needs installing. Started with Node itself, without a
+ *  shell: on Windows a shell would break paths with spaces. */
 function run(program, args, options = {}) {
-  const result = spawnSync(remotion, [program, ...args], { cwd: ROOT, maxBuffer: 1 << 30, shell: process.platform === "win32", ...options });
+  const result = spawnSync(process.execPath, [remotion, program, ...args], { cwd: ROOT, maxBuffer: 1 << 30, ...options });
   if (result.error) stop(`Couldn't run Remotion (${result.error.message}). Is npm install done?`);
   if (result.status !== 0) stop(`${program} failed:\n${String(result.stderr).split("\n").slice(-12).join("\n")}`);
   return result;

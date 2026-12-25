@@ -3,7 +3,7 @@ import path from "node:path";
 import { ROOT, ffmpeg } from "./common.mjs";
 
 // npm run sounds            lists the sounds in public/sounds
-// npm run sounds -- make    makes them again
+// npm run sounds make       makes them again; with names, only those
 //
 // All of them are made here, in code, from noise and simple tones, so they're nobody else's: use them in any video.
 // A sound of your own goes in public/sounds as an mp3, or in one video through its assets.
@@ -73,6 +73,7 @@ const EFFECTS = {
   bubble: ["bubbles rising", () => add(...[0, 0.07, 0.12, 0.2, 0.25, 0.34].map((at, i) => [tone(0.09, (t) => (420 + 90 * i) * (1 + 6 * t), (t) => hit(t, 0.02, 0.004)), at, 0.5 + random() * 0.5]))],
   ding: ["a small bell, for an answer or a finished step", () => add(...[[1, 1, 0.5], [2.76, 0.5, 0.28], [5.4, 0.22, 0.14], [8.93, 0.1, 0.07]].map(([times, level, fall]) => [tone(1.6, () => 1175 * times, (t) => hit(t, fall)), 0, level]))],
   wrong: ["not this one", () => filter(samples(0.38, (t) => (Math.sin(t * 2 * Math.PI * 138) > 0 ? 1 : -1) * bell(t, 0.38, 0.08) ** 0.5), "low", 900)],
+  beep: ["an old video game's beep", () => filter(samples(0.16, (t) => (Math.sin(t * 2 * Math.PI * 880) > 0 ? 1 : -1) * Math.min(1, t / 0.002, (0.16 - t) / 0.02)), "low", 5200)],
   paper: ["a sheet of paper moved or turned", () => filter(hiss(0.5, (t) => bell(t, 0.5, 0.3) * (0.35 + 0.65 * (Math.sin(t * 190 + Math.sin(t * 47) * 5) > 0.35))), "band", (t) => 2300 + 2200 * t, 0.7)],
   write: ["a pen or marker on paper", () => filter(hiss(0.9, (t) => Math.abs(Math.sin(t * Math.PI * 5.5)) ** 0.6 * bell(t, 0.9, 0.3) ** 0.3), "band", (t) => 3000 + 900 * Math.sin(t * 34), 1.6)],
   shutter: ["a camera takes a photo", () => add([clack(2400, 0.008)], [clack(3400, 0.005), 0.03, 0.7], [clack(1700, 0.011), 0.085, 0.9])],
@@ -132,12 +133,14 @@ function save(name, sound) {
 }
 
 if (process.argv[2] === "make") {
+  const only = process.argv.slice(3);
+  const wanted = ([name]) => !only.length || only.includes(name);
   mkdirSync(FOLDER, { recursive: true });
-  for (const [name, [, make]] of Object.entries(EFFECTS)) {
+  for (const [name, [, make]] of Object.entries(EFFECTS).filter(wanted)) {
     seed = 7;
     save(name, level(make(), -14, false));
   }
-  for (const [name, [, make]] of Object.entries(BACKGROUNDS)) {
+  for (const [name, [, make]] of Object.entries(BACKGROUNDS).filter(wanted)) {
     seed = 11;
     const long = make(LONG + JOIN);
     const loop = long.slice(0, LONG * RATE);

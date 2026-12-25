@@ -1,61 +1,19 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { API, ROOT, inPublic, inVideos, number, readJson, scriptOf, slugFrom, specOf, spokenWords, stop, wordKey } from "./common.mjs";
+import { API, ROOT, inVideos, number, readJson, scriptOf, slugFrom, specOf, spokenWords, stop, wordKey } from "./common.mjs";
+import { inMoney, needs, priceList } from "./cost.mjs";
 
 // npm run plan <name>: what is left to make and what it costs in OvozAI credits, and mistakes that are cheaper to
 // fix now. Spends nothing. The prices come from OvozAI's own list, so they are never out of date here.
 
 const slug = slugFrom(process.argv[2]);
 const spec = specOf(slug);
-const files = readJson(inVideos(slug, "files.json"), {});
 const assets = spec.assets ?? {};
 const problems = [];
 
-/* ---- the price list ---- */
-const list = await fetch(`${API}/v1/prices`, { signal: AbortSignal.timeout(15_000) })
-  .then((answer) => (answer.ok ? answer.json() : null))
-  .catch(() => null);
-const entry = (item) => list?.prices.find((one) => one.item === item);
-const price = (item) => entry(item)?.credits;
-
-function costOf(asset) {
-  if (asset.make === "image") return { what: asset.pro ? "pro image, 2K" : `image, ${asset.size ?? "1K"}`, credits: price(asset.pro ? "image, pro model, 2K" : `image, ${asset.size ?? "1K"}`) };
-  if (asset.make === "clip") {
-    const seconds = asset.seconds ?? 5;
-    const each = price(`video clip, ${asset.resolution ?? "720p"}`);
-    return { what: `clip, ${seconds} s, ${asset.resolution ?? "720p"}`, credits: each && each * seconds };
-  }
-  if (asset.make === "effect") {
-    const seconds = asset.seconds ?? 2;
-    const each = price("sound effect");
-    return { what: `sound effect, ${seconds} s`, credits: each && Math.floor(each * Math.max(seconds, entry("sound effect").minimum_seconds ?? 0)) };
-  }
-  return { what: "your own file", credits: 0 };
-}
-
-/* ---- the voice ---- */
-const script = scriptOf(spec);
-const characters = [...script].length;
-const words = readJson(inVideos(slug, "words.json"), []);
-const spoken = spec.scenes.flatMap((scene) => (scene.say ?? []).flatMap(spokenWords)).map(wordKey);
-const recorded = words.map((one) => wordKey(one.word)).filter(Boolean);
-const stale = files.voice && spoken.join(" ") !== recorded.join(" ");
-const rows = [];
-if (script) {
-  const per = price("speech with word timestamps");
-  rows.push({
-    id: "voice",
-    what: `voiceover with word times, ${number(characters)} characters`,
-    state: !files.voice ? "to make" : stale ? "the script has changed" : "ready",
-    credits: files.voice && !stale ? 0 : per && Math.floor((per * characters) / 1000),
-  });
-}
-
-/* ---- pictures, clips, effects ---- */
+const list = await priceList();
+const { rows, stale, characters, files } = needs(slug, spec, list);
 for (const [id, asset] of Object.entries(assets)) {
-  const ready = files[id] && existsSync(inPublic(slug, files[id].file));
-  const { what, credits } = costOf(asset);
-  rows.push({ id, what, state: ready ? "ready" : asset.make ? "to make" : "to add", credits: ready ? 0 : credits });
   if (asset.make && !asset.prompt) problems.push(`assets.${id} has no prompt.`);
   for (const other of [...(asset.like ?? []), asset.from].filter(Boolean)) if (!assets[other]) problems.push(`assets.${id} goes by "${other}", which isn't in assets.`);
 }
@@ -116,6 +74,8 @@ for (const [id, asset] of Object.entries(assets)) {
 
 /* ---- what the person sees ---- */
 // Without a voice yet: its length as the engine guesses it (src/engine/timeline.ts), with the silences between lines.
+const words = readJson(inVideos(slug, "words.json"), []);
+const script = scriptOf(spec);
 const lines = spec.scenes.flatMap((scene) => scene.say ?? []).length;
 const still = spec.scenes.reduce((sum, scene) => sum + (scene.hold ?? 0) + (scene.say?.length ? 0 : (scene.seconds ?? 2)), 0);
 const seconds = still + (words.length && !stale ? words[words.length - 1].end : characters / 14.5 + lines * (spec.pause ?? 0.45));
@@ -125,12 +85,10 @@ for (const row of rows) console.log(`  ${row.id.padEnd(width("id"))}  ${row.what
 const total = rows.reduce((sum, row) => sum + (row.credits ?? 0), 0);
 if (!list) console.log(`\nCouldn't read the price list at ${API}/v1/prices, so the costs are missing.`);
 else if (rows.some((row) => row.credits === undefined)) console.log("\nWhat has ? isn't on OvozAI's price list right now, so it can't be made: use a ready sound or your own file.");
-if (total) {
-  const pack = list?.packs?.[0];
-  console.log(`\nLeft to make: ${number(total)} credits${pack ? `, about ${number(Math.max(100, Math.round((total * pack.uzs) / pack.credits / 100) * 100))} so'm ($${Math.max(0.01, (total * pack.usd) / pack.credits).toFixed(2)}) at the smallest pack's price` : ""}.`);
-} else if (list && rows.every((row) => row.state === "ready")) console.log("\nEverything is made.");
+if (total) console.log(`\nLeft to make: ${number(total)} credits${list ? `, ${inMoney(total, list)}` : ""}.`);
+else if (list && rows.every((row) => row.state === "ready")) console.log("\nEverything is made.");
 
 if (rows.some((row) => row.id === "voice" && row.state !== "ready")) {
-  console.log(`\nThe script for the voice${spec.voice?.name ? ` (${spec.voice.name}${spec.voice.style ? `, "${spec.voice.style}"` : ""})` : ""}, with timestamps:\n\n${script}`);
+  console.log(`\nThe script for the voice${spec.voice?.name ? ` (${spec.voice.name}${spec.voice.style ? `, "${spec.voice.style}"` : ""})` : ""}:\n\n${script}`);
 }
 if (problems.length) stop(`\nTo fix first:\n${[...new Set(problems)].map((problem) => `  - ${problem}`).join("\n")}`);

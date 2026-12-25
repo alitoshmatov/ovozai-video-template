@@ -1,8 +1,8 @@
 import { Composition } from 'remotion';
 import { FPS, SIZES, loadVideo, slugs } from './engine/load';
-import { Looks, looksSize } from './engine/LookSheet';
 import { PER_SHEET, Sheet, sheetMoments, sheetSize, type SheetProps } from './engine/Sheet';
 import { Video } from './engine/Video';
+import { StyleSheet, sheetSize as stylesSize } from './styles/Sheet';
 
 const safe = (slug: string) => slug.replace(/[^a-zA-Z0-9-]/g, '-');
 
@@ -20,6 +20,8 @@ export const Root = () => (
         return <Composition key={`${slug}-${page}`} id={`${safe(slug)}--sheet-${page + 1}`} component={Sheet} width={width} height={height} fps={FPS} durationInFrames={Math.round(loadVideo(slug).timeline.seconds * FPS)} defaultProps={{ slug, page }} />;
       }),
     )}
+    {/* What `npm run gallery` draws: every style's cover. */}
+    <Composition id="styles" component={StyleSheet} width={stylesSize.width} height={stylesSize.height} fps={FPS} durationInFrames={1} />
     {/* What `npm run sheet <name> 4-8` draws: a few seconds of it. */}
     {slugs.length > 0 && (
       <Composition
@@ -36,16 +38,5 @@ export const Root = () => (
         defaultProps={{ slug: slugs[0], page: 0, span: [0, 4] } as SheetProps}
       />
     )}
-    {/* What `npm run looks` draws. */}
-    <Composition
-      id="looks"
-      component={Looks}
-      calculateMetadata={looksSize}
-      width={700}
-      height={1250}
-      fps={FPS}
-      durationInFrames={1}
-      defaultProps={{ names: ['paper', 'night', 'clean'], picture: 'paper.jpg', lang: 'uz', title: "Choy nega soviydi?", say: "Issiq choy tez soviydi", steps: ["Issiq bug' chiqadi", 'Piyola isiydi', 'Havo aylanadi'] }}
-    />
   </>
 );

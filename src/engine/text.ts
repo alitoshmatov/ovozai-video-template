@@ -12,8 +12,8 @@ export const spokenWords = (line: string) =>
     .split(/\s+/)
     .filter((word) => wordKey(word));
 
-/** Text as it's shown. Uzbek typed with a plain ' gets its real letters: oʻ gʻ and ʼ. */
+/** Text as it's shown. Uzbek typed with a plain ' gets its curly ones, which every font has: o‘ g‘ and ’. */
 export const shown = (text: string, lang: string) =>
   lang === 'uz'
-    ? text.replace(/([oOgG])['‘’`]/g, '$1ʻ').replace(/(\p{L})['‘’`](?=\p{L})/gu, '$1ʼ')
+    ? text.replace(/([oOgG])['‘’`]/g, '$1‘').replace(/(\p{L})['‘’`](?=\p{L})/gu, '$1’')
     : text;

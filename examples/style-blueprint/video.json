@@ -1,0 +1,9 @@
+{
+  "title": "Kalit qulfni qanday ochadi?",
+  "lang": "uz",
+  "style": "blueprint",
+  "cover": 11.2,
+  "scenes": [
+    { "scene": "custom:Lock", "say": ["Qulf ichida beshta ustuncha bor, ular o'zakni ushlab turadi.", "Kalit kirganda har biri o'z balandligiga ko'tariladi.", "Hammasi bir chiziqqa tushsa, o'zak buraladi."], "hold": 0.8, "sounds": [{ "name": "click", "at": "L2+0.5" }, { "name": "click", "at": "L2+0.9" }, { "name": "click", "at": "L2+1.3" }, { "name": "ding", "at": "@chiziqqa" }] }
+  ]
+}

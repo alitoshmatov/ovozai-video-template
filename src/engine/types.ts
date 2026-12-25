@@ -1,3 +1,5 @@
+import type { Colors } from './style';
+
 /* What a video is made of. videos/<slug>/video.json is written by you and Claude;
  * files.json and words.json beside it are written by `npm run add`. */
 
@@ -38,14 +40,15 @@ export type AssetSpec = {
   resolution?: '720p' | '1080p';
   like?: string[]; // ids of pictures to go by, for the same character or style
   from?: string; // clips: the id of the picture it starts on
-  cutout?: boolean; // an object on plain white: `npm run add` removes the white
+  cutout?: boolean | 'holes'; // an object on plain white: `npm run add` removes the white; 'holes': also white shut in by it
 };
 
 export type VideoSpec = {
   title: string;
   lang: string; // "uz", "ru", "en"…
   format?: 'vertical' | 'wide' | 'square'; // 1080×1920 (default), 1920×1080, 1080×1080
-  look?: string; // a name from src/engine/looks.ts
+  style?: string; // a folder in src/styles: chalk, bold, pixel…
+  colors?: Partial<Colors>; // the style in other colours
   voice?: { name?: string; style?: string };
   pause?: number; // the longest silence between two lines, in seconds (default 0.45)
   captions?: false | { y?: number; size?: number; replace?: Record<string, string> };
@@ -72,4 +75,4 @@ export type Timeline = {
   guessed: boolean; // no voice yet: times are guessed from the text's length
 };
 
-export type VideoProps = { slug: string };
+export type VideoProps = { slug: string; cover?: boolean }; // cover: without captions
